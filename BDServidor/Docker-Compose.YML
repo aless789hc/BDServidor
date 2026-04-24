@@ -1,0 +1,23 @@
+services:
+  mysql:
+    image: mysql:latest
+    container_name: mysql_server
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ales123
+      MYSQL_DATABASE: db_chats
+      MYSQL_USER: ales
+      MYSQL_PASSWORD: ales123
+    ports:
+        - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command : --bind-address=0.0.0.0
+    networks:
+        - mysql_network      
+volumes:
+   mysql_data:
+    driver: local
+networks:
+  mysql_network:
+    driver: bridge
